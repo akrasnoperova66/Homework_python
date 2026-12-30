@@ -1,6 +1,6 @@
 import pytest
 from selenium import webdriver
-from pppages.calculator_page import Calculator
+from pages.calculator_page import Calculator
 
 @pytest.fixture()
 def driver():
