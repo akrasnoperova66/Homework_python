@@ -1,6 +1,6 @@
 import pytest
 from selenium import webdriver
-from pages.calculator_page import Calculator
+from calculator_page import Calculator
 
 @pytest.fixture()
 def driver():
@@ -10,12 +10,12 @@ def driver():
     yield driver
     driver.quit()
 
-def test_calculator(driver):
+def test_newcalculator(driver):
     calculator = Calculator(driver)
-    calculator.open_calc()
     calculator.delay_send("45")
     calculator.click_button()
 
-    assert calculator.result_field() == "15"
+    result = calculator.result_field()
+    assert result == "15"
     
         
